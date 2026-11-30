@@ -7,10 +7,32 @@ import random
 import wikipedia
 import subprocess
 import os
+import platform
 
 from PyQt5 import QtCore, QtWidgets
 import speech_recognition as sr
 import pyttsx3
+
+# ------------------ Cross-platform launcher ------------------
+def launch(program):
+    """Launch a Windows desktop program, or fail gracefully elsewhere.
+
+    Returns True when the program was started, False when the platform
+    cannot run it (e.g. Notepad on Linux/macOS). Callers speak an
+    appropriate message based on the return value.
+    """
+    system = platform.system()
+    try:
+        if system == "Windows":
+            subprocess.Popen(f"start {program}", shell=True)
+        elif system == "Darwin":
+            subprocess.Popen(["open", "-a", program])
+        else:  # Linux and other Unix-likes: try the name on PATH
+            subprocess.Popen([program])
+        return True
+    except Exception as e:
+        print("Launch error:", e)
+        return False
 
 # ------------------ TTS Helper ------------------
 class TTSWorker(QtCore.QObject):
@@ -258,41 +280,56 @@ class JarvisWindow(QtWidgets.QMainWindow):
         try:
             if "youtube" in c:
                 self.say("Opening YouTube Sir")
-                subprocess.Popen("start chrome https://www.youtube.com", shell=True)
+                webbrowser.open("https://www.youtube.com")
             elif "google" in c:
                 self.say("Opening Google Sir")
-                subprocess.Popen("start chrome https://www.google.com", shell=True)
+                webbrowser.open("https://www.google.com")
             elif "gmail" in c:
                 self.say("Opening Gmail Sir")
-                subprocess.Popen("start chrome https://mail.google.com", shell=True)
+                webbrowser.open("https://mail.google.com")
             elif "chrome" in c:
                 self.say("Opening Chrome Sir")
-                subprocess.Popen("start chrome", shell=True)
+                webbrowser.open("https://www.google.com")
             elif "notepad" in c:
-                self.say("Opening Notepad Sir")
-                subprocess.Popen("notepad")
+                if launch("notepad"):
+                    self.say("Opening Notepad Sir")
+                else:
+                    self.say("Sorry Sir, Notepad is only available on Windows.")
             elif "calculator" in c:
-                self.say("Opening Calculator Sir")
-                subprocess.Popen("calc.exe")
+                if launch("calc.exe"):
+                    self.say("Opening Calculator Sir")
+                else:
+                    self.say("Sorry Sir, Calculator is only available on Windows.")
             elif "paint" in c:
-                self.say("Opening Paint Sir")
-                subprocess.Popen("mspaint")
+                if launch("mspaint"):
+                    self.say("Opening Paint Sir")
+                else:
+                    self.say("Sorry Sir, Paint is only available on Windows.")
             elif "spotify" in c:
                 self.say("Opening Spotify Sir")
-                spotify_path = f"C:/Users/{os.getlogin()}/AppData/Roaming/Spotify/Spotify.exe"
+                spotify_path = os.path.join(
+                    os.path.expanduser("~"),
+                    "AppData", "Roaming", "Spotify", "Spotify.exe",
+                )
                 if os.path.exists(spotify_path):
                     subprocess.Popen([spotify_path])
                 else:
-                    subprocess.Popen("start chrome https://open.spotify.com", shell=True)
+                    webbrowser.open("https://open.spotify.com")
             elif "camera" in c:
-                self.say("Opening Camera Sir")
-                subprocess.Popen("start microsoft.windows.camera:", shell=True)
+                if launch("microsoft.windows.camera:"):
+                    self.say("Opening Camera Sir")
+                else:
+                    self.say("Sorry Sir, Camera is only available on Windows.")
             elif "pdf" in c:
-                self.say("Opening PDF Reader Sir")
-                subprocess.Popen("start acrord32", shell=True)
+                if launch("acrord32"):
+                    self.say("Opening PDF Reader Sir")
+                else:
+                    self.say("Sorry Sir, the PDF reader is only available on Windows.")
             elif "sticky notes" in c:
-                self.say("Opening Sticky Notes Sir")
-                subprocess.Popen("StikyNot.exe")
+                if launch("StikyNot.exe"):
+                    self.say("Opening Sticky Notes Sir")
+                else:
+                    self.say("Sorry Sir, Sticky Notes is only available on Windows.")
             elif "time" in c:
                 t = datetime.datetime.now().strftime("%H:%M:%S")
                 self.say(f"The time is {t} Sir")
@@ -334,5 +371,3 @@ if __name__ == "__main__":
         sys.exit(app.exec_())
     except Exception as e:
         print("Error:", e)
-
-
