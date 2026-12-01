@@ -1,4 +1,4 @@
-# 🎙️ Real-Time Jarvis Assistant
+# Real-Time Jarvis Assistant
 
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge)
@@ -11,20 +11,20 @@ Control your system, browse the web, check time/date, tell jokes, and interact n
 
 ---
 
-## 🌟 Features
+## Features
 
 | Category | Description |
 |----------|-------------|
-| 🎨 **UI** | Fullscreen interactive interface with gradient panels, pulse mic animation, and stylish status indicators. |
-| 🎤 **Voice Commands** | Control applications, websites, and system functions hands-free. |
-| 🗣️ **TTS** | Jarvis responds with real-time voice output for every command. |
-| 📝 **Conversation Log** | Track command history with timestamps and color-coded user vs Jarvis messages. |
-| ⚡ **Dynamic Status** | Idle, Listening, Speaking states visually indicated via animated mic circle. |
-| 🎯 **Auto Welcome** | Jarvis greets the user on startup with a friendly voice message. |
+| **UI** | Fullscreen interactive interface with gradient panels, pulse mic animation, and stylish status indicators. |
+| **Voice Commands** | Control applications, websites, and system functions hands-free. |
+| **TTS** | Jarvis responds with real-time voice output for every command. |
+| **Conversation Log** | Track command history with timestamps and color-coded user vs Jarvis messages. |
+| **Dynamic Status** | Idle, Listening, Speaking states visually indicated via animated mic circle. |
+| **Auto Welcome** | Jarvis greets the user on startup with a friendly voice message. |
 
 ---
 
-## 🎙️ Supported Voice Commands
+## Supported Voice Commands
 
 | Command | Action |
 |---------|-------|
@@ -44,11 +44,11 @@ Control your system, browse the web, check time/date, tell jokes, and interact n
 | `"tell me a joke"` | Jarvis tells a random joke |
 | `"exit" / "quit"` | Shuts down Jarvis safely |
 
-> 💡 Tip: Commands are **case-insensitive** and can be phrased naturally.
+> Tip: Commands are **case-insensitive** and can be phrased naturally.
 
 ---
 
-## ⚙️ Technology Stack
+## Technology Stack
 
 | Technology | Role |
 |------------|------|
@@ -62,7 +62,7 @@ Control your system, browse the web, check time/date, tell jokes, and interact n
 
 ---
 
-## 💻 Installation
+## Installation
 
 1. **Clone the repository:**
 git clone https://github.com/atharva18-hue/Real-Time-Jarvis-Assistant.git
@@ -83,9 +83,9 @@ python main.py
 -----------------------------------------------
 ## Use buttons in GUI:
 
-🎙️ Start → Start listening
+Start → Start listening
 
-🛑 Stop → Pause listening
+Stop → Pause listening
 
 Exit → Close application
 
