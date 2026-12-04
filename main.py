@@ -92,7 +92,14 @@ class ListenerWorker(QtCore.QThread):
                 self._running = True
                 self._recognizer.adjust_for_ambient_noise(source, duration=1)
                 while self._running:
-                    audio = self._recognizer.listen(source, phrase_time_limit=6)
+                    try:
+                        # timeout=1 makes listen() give up after 1s of
+                        # silence, so the loop re-checks self._running and
+                        # Stop actually stops listening promptly instead of
+                        # hanging until the next phrase is spoken.
+                        audio = self._recognizer.listen(source, timeout=1, phrase_time_limit=6)
+                    except sr.WaitTimeoutError:
+                        continue
                     try:
                         text = self._recognizer.recognize_google(audio)
                         self.heard.emit(text)
